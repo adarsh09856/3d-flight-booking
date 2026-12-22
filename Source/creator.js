@@ -65,7 +65,7 @@
   row.className=active?'item':'item pending'
   if(active){row.href=url;row.rel='noopener noreferrer';row.target='_blank'}
   row.innerHTML=icon(name)+'<span><strong>'+title+'</strong><small>'+detail+'</small></span>'+(active?'<i>↗</i>':'<em>Coming soon</em>')
-  find('#actions').append(row)
+  row.id=name;find('#actions').append(row)
  }
  link('instagram','Request code on Instagram','Comment FLIGHT for the code',instagramURL)
  link('cup','Buy me a coffee','Support this project',supportURL)
@@ -98,7 +98,39 @@
     @media(max-width:1100px){button{width:37px;height:37px;padding:0}span{display:none}}
     @media print{:host{display:none}}
    </style><button type="button" aria-label="Get code, support or hire Adarsh Nule" title="Get code, support or hire Adarsh Nule" aria-haspopup="dialog">${icon('instagram')}<span>Code &amp; contact</span></button>`
-   root.querySelector('button').onclick=()=>{if(!panel.open)panel.showModal()}
+   const open=name=>{
+    if(panel.open)return
+    for(const item of find('#actions').children)item.style.background=''
+    if(name)find('#'+name).style.background='linear-gradient(90deg,#ff9b681c,transparent)'
+    panel.showModal()
+   }
+   if(['intro','home'].includes(document.body.dataset.state)){
+    this.setAttribute('expanded','')
+    const buttons=[['instagram','Get code'],['cup','Buy me a coffee'],['work','Hire me']]
+    root.querySelector('button').remove()
+    root.querySelector('style').textContent+=`
+     :host{border:1px solid #ffffff52;border-radius:28px;background:#0f1b2bbd;backdrop-filter:blur(18px);padding:3px;box-shadow:0 5px 25px #060d1a26}
+     button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;width:auto;padding:0 13px;white-space:nowrap;color:white;background:none;border:0;backdrop-filter:none;font:600 13px DM,system-ui,sans-serif;text-decoration:none;border-radius:22px}
+     button:hover,a:hover{background:#ffffff1c}
+     a:focus-visible{outline:2px solid ${accent};outline-offset:2px}
+     svg{width:16px;height:16px}
+     @media(max-width:890px){button,a{font-size:12px;padding:0 8px;gap:5px}}
+     @media(max-width:760px){
+      :host{position:absolute;top:calc(100% - 14px);left:50%;transform:translateX(-50%);width:min(94vw,390px);box-sizing:border-box}
+      button,a{flex:1;height:33px;padding:0 4px}
+     }
+     @media(max-width:360px){button,a{font-size:11px;padding:0 3px;gap:4px}svg{height:14px;width:14px}}
+    `
+    for(const [name,text] of buttons){
+     const row=find('#'+name)
+     const direct=name!=='instagram'&&row.tagName==='A'
+     const item=document.createElement(direct?'a':'button')
+     if(direct){item.href=row.href;item.target='_blank';item.rel='noopener noreferrer'}
+     else{item.type='button';item.setAttribute('aria-haspopup','dialog');item.onclick=()=>open(name)}
+     item.innerHTML=icon(name)+text
+     root.append(item)
+    }
+   }else root.querySelector('button').onclick=()=>open()
   }
  })
 })()

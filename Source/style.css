@@ -128,3 +128,12 @@ header .contact{flex-shrink:0}
  header [data-do=replay] span,.flightUI header .pill svg{display:none}
  header .pill{font-size:11px;padding-inline:8px}
 }
+
+@media(max-width:760px){
+ body:is([data-state=home],[data-state=intro]) header{padding-block:12px 20px}
+ .hero{top:max(113px,14.5vh)}
+ #runup{top:max(119px,17%)}
+}
+@media(max-height:500px) and (max-width:760px){
+ .hero{top:106px}#runup{display:none}
+}
