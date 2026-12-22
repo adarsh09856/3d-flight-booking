@@ -1,0 +1,13 @@
+Source/node_modules/
+*.sqlite*
+*.log
+.env
+.env.*
+Thumbs.db
+
+
+# Earlier standalone camera study
+/Exports/Seat-preview.html
+/Source/build.js
+/Source/cabin.html
+/Source/cabin.js
