@@ -27,9 +27,11 @@ Use Node.js 22.13 or newer. Run `npm ci`, `npm run build` and `npm start` inside
 
 The opening and flight search screens show **Get code**, **Buy me a coffee** and **Hire me**. Choose **Get code** to open the contact panel. Select **Request code on Instagram** and comment **FLIGHT** on the flight booking reel by [@swe_adarsh_nule](https://www.instagram.com/swe_adarsh_nule/) to request the code.
 
-Two optional settings in [Source/creator.js](Source/creator.js) control the remaining links. Blank settings show “Coming soon”.
+To connect **Hire me** to WhatsApp, set the server environment variable `FLIGHT_WHATSAPP` to your international number, digits only, and restart the server. For local use, put the same setting in the ignored file `Source/.env.whatsapp`. Only deploy this setting to a server you control. The page links to `/hire`. Opening it redirects the visitor to WhatsApp, where the number can be seen.
+
+The optional settings in [Source/creator.js](Source/creator.js) are public.
 
 - `supportURL` opens a public HTTPS coffee or tip page.
-- `contactURL` opens a business profile or a `mailto:` address for development enquiries.
+- `contactURL` sets a fallback profile or email link for offline copies and servers without WhatsApp configured. It defaults to Instagram.
 
 Run `npm run build` from Source after editing the links. This updates both the server page and offline export. On public HTTPS deployments, **Copy demo link** shares only the website address without query parameters or fragments.
