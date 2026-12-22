@@ -11,3 +11,6 @@ Thumbs.db
 /Source/build.js
 /Source/cabin.html
 /Source/cabin.js
+
+/dist/
+/.vercel/

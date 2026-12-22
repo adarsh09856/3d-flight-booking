@@ -2,6 +2,14 @@
 
 Open **Start Flight.cmd** on Windows to use the local server. It listens on [127.0.0.1](http://127.0.0.1:4186/) and stores bookings in reservations.sqlite. The full self-contained version is [Exports/Flight.html](Exports/Flight.html). It works offline in a browser with WebGL 2 enabled.
 
+## Deploy to Vercel
+
+Import the GitHub repository with the project root set to the repository root. Select **Other** and keep the build settings from `vercel.json`. The install runs inside Source. The build publishes only `dist/index.html` and the Hire me function. No database is required. The demo stores sample tickets in each visitor’s browser. Only use fictional passenger details.
+
+To enable WhatsApp, set **FLIGHT_WHATSAPP** in Vercel Project Settings → Environment Variables for Production before deploying. Use the full international number with country code and digits only. Redeploy after changing it. The number is omitted from the browser bundle. Anyone following the redirect can see the destination number. With no setting, Hire me opens Instagram.
+
+For a local build use `npm ci --prefix Source --include=dev` and `node build-static.mjs` at the repo root.
+
 ## Try a booking
 
 1. Scroll down or swipe up on the aircraft to take off. Scroll back to rewind. Play, the slider, arrow keys and Page Up or Page Down also control the motion. Search flights skips takeoff.

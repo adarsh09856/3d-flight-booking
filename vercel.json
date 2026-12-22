@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix Source --include=dev",
+  "buildCommand": "node build-static.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/hire",
+      "destination": "/api/hire"
+    }
+  ]
+}

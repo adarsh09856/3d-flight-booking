@@ -1,0 +1,14 @@
+**/*.sqlite*
+**/*.db
+**/.env*
+**/*.log
+**/node_modules
+Checks
+Archive
+Video
+Location-Data
+dist
+.vercel
+*.zip
+__pycache__
+*.pyc

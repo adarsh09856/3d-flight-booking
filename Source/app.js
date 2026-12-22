@@ -13,7 +13,7 @@ const icon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c1.1 0 1.
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 const record=window.__capture===true
 const now=()=>record?window.frameTime:performance.now()
-const offline=location.protocol==='file:'
+const offline=location.protocol==='file:'||document.body.hasAttribute('data-browser-booking')
 const initial=()=>({from:'BOM',to:'SIN',date:dates(7),flight:0,premium:false,count:1,ids:[],bag:0,meal:0,names:[],email:'',request:crypto.randomUUID()})
 let trip=initial(),state='boot',start=0,selected='12A',row=12,blocked=[],drag,ticket=null,history=[],saving=false,tipTimer
 const pay=()=>quote(trip),money=()=>fmt(pay().grand)
