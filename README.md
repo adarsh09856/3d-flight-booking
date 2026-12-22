@@ -22,3 +22,14 @@ Server bookings are scoped to a browser cookie. Stored records are local to this
 ## Rebuild
 
 Use Node.js 22.13 or newer. Run `npm ci`, `npm run build` and `npm start` inside Source. Use `FLIGHT_DB=:memory:` for temporary test data. The browser bundle includes its own assets. Video assets and captures are in a separate folder outside Website.
+
+## Code & contact
+
+Choose **Code & contact** in the header, or the Instagram icon on small screens. Select **Request code on Instagram** and DM **FLIGHT** to [@swe_adarsh_nule](https://www.instagram.com/swe_adarsh_nule/).
+
+Two optional settings in [Source/creator.js](Source/creator.js) control the remaining links. Blank settings show “Coming soon”.
+
+- `supportURL` opens a public HTTPS coffee or tip page.
+- `contactURL` opens a business profile or a `mailto:` address for development enquiries.
+
+Run `npm run build` from Source after editing the links. This updates both the server page and offline export. On public HTTPS deployments, **Copy demo link** shares only the website address without query parameters or fragments.

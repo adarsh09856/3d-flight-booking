@@ -112,3 +112,19 @@ body[data-state=seats] aside{width:var(--side);right:0;top:0;height:100%;border-
 #runup{position:absolute;top:17%;left:5.4%;width:min(290px,58vw);font-size:11px;text-shadow:0 2px 6px #09112190}
 .runline{height:2px;position:relative;background:linear-gradient(90deg,#ff853f var(--launch),#ffffff55 var(--launch));margin-top:15px}
 .runline svg{width:19px;position:absolute;left:var(--launch);top:1px;transform:translate(-50%,-50%) rotate(90deg)}
+
+header .contact{flex-shrink:0}
+@media(max-width:850px){
+ header,header .pair{gap:7px}
+ header .pill{padding-inline:11px}
+ .asideHero [data-do=replay] span{display:none}
+}
+@media(max-width:480px){
+ header,.viewUI header{padding-inline:12px}
+ header .pill{font-size:12px;padding-inline:10px}
+ .viewUI h2{font-size:clamp(17px,5vw,22px)}
+}
+@media(max-width:366px){
+ header [data-do=replay] span,.flightUI header .pill svg{display:none}
+ header .pill{font-size:11px;padding-inline:8px}
+}

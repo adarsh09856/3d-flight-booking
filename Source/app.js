@@ -1,4 +1,5 @@
 import {journey} from './journey.js'
+import './creator.js'
 import * as T from 'three'
 import QRCode from 'qrcode'
 import {makeJet} from './jet.js'
@@ -20,7 +21,8 @@ const btn=(action,label,cls='',more='')=>'<button type="button" data-do="'+actio
 const primary=(action,label,disabled=false)=>btn(action,label+' <i>→</i>','cta',disabled?'disabled':'')
 const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>'
 const route=s=>'<div class="route leg"><b>'+s.from+'</b><hr>'+icon+'<hr><b>'+s.to+'</b></div>'
-const nav=()=>'<header><div class="pair">'+btn('home',icon,'icon','aria-label="Flight search"')+btn('replay','↻ &nbsp; Takeoff','pill')+'</div>'+btn('trips','My trips ↗','pill')+'</header>'
+const contact=action=>'<div class="pair contact"><project-info></project-info>'+action+'</div>'
+const nav=()=>'<header><div class="pair">'+btn('home',icon,'icon','aria-label="Flight search"')+btn('replay','↻ <span>Takeoff</span>','pill','aria-label="Replay takeoff"')+'</div>'+contact(btn('trips','My trips ↗','pill'))+'</header>'
 const heading=(label,name,back)=>'<div class="pad"><div class="line"><div><small>'+label+'</small><h2>'+name+'</h2></div>'+btn(back,'←','back','aria-label="Back"')+'</div></div>'
 function notify(text){clearTimeout(tipTimer);$('notice').textContent=text;$('notice').hidden=false;tipTimer=setTimeout(()=>$('notice').hidden=true,3200)}
 function local(){
@@ -145,7 +147,7 @@ function cinematic(view,value=0,dir=record?0:1,exit=false){
  const hint='ontouchstart' in window?'Swipe to fly':'Scroll to fly'
  const sheet=view==='cut'?'<aside id="approach" inert>'+heading(s.from+' → '+s.to+' · '+flights[s.flight],'Choose seats','results')+'<div class="scroll"><p>Pick a seat to preview your view.</p></div></aside>':''
  const loader=view==='intro'?'<div id="runup"><div class="line"><small>Flight systems</small><b>0%</b></div><div class="runline">'+icon+'</div></div>':''
- page(view,sheet+loader+'<div class="flightUI"><header><div class="pill">'+icon+' '+s.from+' &nbsp;→&nbsp; '+s.to+'</div>'+btn('skip',view==='intro'?'Search flights ↗':view==='land'?'View pass ↗':exit?'Extras ↗':'Seats ↗','pill')+'</header><div class="bottom"><div><small class="dim">'+(view==='land'?'Booking confirmed':view==='cut'?'Cabin · 90 seats':'Flight preview')+'</small><h2 id="phase">Preparing your flight</h2></div><div class="rail"><div class="line"><span>↕ &nbsp;'+hint+'</span>'+btn('play','▶ Play','pill')+'</div><input type="range" id="scrub" aria-label="Flight progress" min="0" max="1000" value="0"></div></div></div>')
+ page(view,sheet+loader+'<div class="flightUI"><header><div class="pill">'+icon+' '+s.from+' &nbsp;→&nbsp; '+s.to+'</div>'+contact(btn('skip',view==='intro'?'Search flights ↗':view==='land'?'View pass ↗':exit?'Extras ↗':'Seats ↗','pill'))+'</header><div class="bottom"><div><small class="dim">'+(view==='land'?'Booking confirmed':view==='cut'?'Cabin · 90 seats':'Flight preview')+'</small><h2 id="phase">Preparing your flight</h2></div><div class="rail"><div class="line"><span>↕ &nbsp;'+hint+'</span>'+btn('play','▶ Play','pill')+'</div><input type="range" id="scrub" aria-label="Flight progress" min="0" max="1000" value="0"></div></div></div>')
  story.begin(value,dir)
 }
 function popup(title,html){
@@ -186,7 +188,7 @@ function kind(id){return 'AF'.includes(id.at(-1))?'Window':'CD'.includes(id.at(-
 function seating(first=false){
  row=first?12:row
  if(first)selected='12A'
- const controls='<div class="viewUI"><header><h2 id="cameraName">Top view</h2>'+btn('plane','Aircraft ↗','pill')+'</header><div class="tools">'+btn('top','Top view','on')+btn('aisle','Row')+btn('view','Seat view')+btn('tour','Tour')+'</div></div>'
+ const controls='<div class="viewUI"><header><h2 id="cameraName">Top view</h2>'+contact(btn('plane','Aircraft ↗','pill'))+'</header><div class="tools">'+btn('top','Top view','on')+btn('aisle','Row')+btn('view','Seat view')+btn('tour','Tour')+'</div></div>'
  page('seats',controls+'<aside class="seatpanel">'+heading(trip.from+' → '+trip.to+' · '+flights[trip.flight],'Choose seats','results')+'<div class="scroll" id="seatMenu"></div><footer id="seatFoot"></footer></aside>')
  room.row(row);room.go('top',selected,now()-2,true)
  showSelection();cameraUI('top')
