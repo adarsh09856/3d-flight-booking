@@ -25,7 +25,7 @@ Use Node.js 22.13 or newer. Run `npm ci`, `npm run build` and `npm start` inside
 
 ## Code & contact
 
-Choose **Code & contact** in the header, or the Instagram icon on small screens. Select **Request code on Instagram** and DM **FLIGHT** to [@swe_adarsh_nule](https://www.instagram.com/swe_adarsh_nule/).
+Choose **Code & contact** in the header, or the Instagram icon on small screens. Select **Request code on Instagram** and comment **FLIGHT** on the flight booking reel by [@swe_adarsh_nule](https://www.instagram.com/swe_adarsh_nule/) to request the code.
 
 Two optional settings in [Source/creator.js](Source/creator.js) control the remaining links. Blank settings show “Coming soon”.
 

@@ -46,7 +46,7 @@
  <dialog aria-labelledby="heading">
  <div class="by"><span>By Adarsh Nule</span><button class="exit" aria-label="Close">${icon('close')}</button></div>
  <h2 id="heading">${project}</h2>
- <p>Message @swe_adarsh_nule on Instagram for the project files.</p>
+ <p>Open the flight booking reel on @swe_adarsh_nule’s Instagram profile.</p>
  <div id="actions"></div>
  <button class="item" id="share" hidden>${icon('share')}<span><strong>Copy demo link</strong><small role="status">Share this interactive website</small></span></button>
  <input readonly hidden aria-label="Demo URL">
@@ -67,7 +67,7 @@
   row.innerHTML=icon(name)+'<span><strong>'+title+'</strong><small>'+detail+'</small></span>'+(active?'<i>↗</i>':'<em>Coming soon</em>')
   find('#actions').append(row)
  }
- link('instagram','Request code on Instagram','Send “FLIGHT” in a DM',instagramURL)
+ link('instagram','Request code on Instagram','Comment FLIGHT for the code',instagramURL)
  link('cup','Buy me a coffee','Support this project',supportURL)
  link('work','Hire me','Websites and interactive 3D',contactURL)
  const share=find('#share')
