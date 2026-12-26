@@ -6,7 +6,7 @@ Open **Start Flight.cmd** on Windows to use the local server. It listens on [127
 
 Import the GitHub repository with the project root set to the repository root. Select **Other** and keep the build settings from `vercel.json`. The install runs inside Source. The build publishes only `dist/index.html` and the Hire me function. No database is required. The demo stores sample tickets in each visitor’s browser. Only use fictional passenger details.
 
-To enable WhatsApp, set **FLIGHT_WHATSAPP** in Vercel Project Settings → Environment Variables for Production before deploying. Use the full international number with country code and digits only. Redeploy after changing it. The number is omitted from the browser bundle. Anyone following the redirect can see the destination number. With no setting, Hire me opens Instagram.
+Hire me opens [support@kodewaves.in](mailto:support@kodewaves.in).
 
 For a local build use `npm ci --prefix Source --include=dev` and `node build-static.mjs` at the repo root.
 
@@ -35,11 +35,6 @@ Use Node.js 22.13 or newer. Run `npm ci`, `npm run build` and `npm start` inside
 
 The opening and flight search screens show **Get code**, **Buy me a coffee** and **Hire me**. Choose **Get code** to open the contact panel. Select **Request code on Instagram** and comment **FLIGHT** on the flight booking reel by [@swe_adarsh_nule](https://www.instagram.com/swe_adarsh_nule/) to request the code.
 
-To connect **Hire me** to WhatsApp, set the server environment variable `FLIGHT_WHATSAPP` to your international number, digits only, and restart the server. For local use, put the same setting in the ignored file `Source/.env.whatsapp`. Only deploy this setting to a server you control. The page links to `/hire`. Opening it redirects the visitor to WhatsApp, where the number can be seen.
-
-The optional settings in [Source/creator.js](Source/creator.js) are public.
-
-- `supportURL` opens a public HTTPS coffee or tip page.
-- `contactURL` sets a fallback profile or email link for offline copies and servers without WhatsApp configured. It defaults to Instagram.
+Hire me opens [support@kodewaves.in](mailto:support@kodewaves.in). To enable Buy me a coffee, set supportURL in Source/creator.js to your public tip link.
 
 Run `npm run build` from Source after editing the links. This updates both the server page and offline export. On public HTTPS deployments, **Copy demo link** shares only the website address without query parameters or fragments.
